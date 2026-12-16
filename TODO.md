@@ -6,8 +6,9 @@ Gap yang diketahui saat setup awal. Tulis alasan dan syarat konkret, bukan "nant
 
 - [x] **Branch `develop` dibuat di remote** dan dijadikan branch default; `main` diganti nama menjadi
       `production`.
-- [ ] **Branch protection belum diatur** untuk `production`/`develop` (wajib PR, wajib CI hijau, wajib review
-      CODEOWNERS). Hanya admin repo yang bisa mengaturnya di GitHub Settings → Branches.
+- [x] **Branch protection terpasang** (admin dikecualikan): - `develop`: wajib PR (0 approval), CI `quality` hijau + branch up to date, komentar review resolved. - `production`: CI `quality` hijau, tanpa wajib PR — diperbarui dengan fast-forward dari `develop`. - Keduanya: force push dan hapus branch diblokir.
+- [ ] **Naikkan approval `develop` ke 1 + wajib review CODEOWNERS** setelah reviewer tim ditambahkan (saat ini
+      CODEOWNERS hanya @Ryghas, dan GitHub tidak mengizinkan approve PR sendiri).
 - [ ] **CODEOWNERS baru berisi @Ryghas.** Tambahkan reviewer tim web setelah mereka menjadi collaborator.
 - [ ] **`API_BASE_URL` backend belum diketahui.** Selama kosong, beranda menampilkan banner
       "Backend belum dikonfigurasi". Syarat: URL backend + path health dari tim backend.
