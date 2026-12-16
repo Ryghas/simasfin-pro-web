@@ -4,9 +4,9 @@ Gap yang diketahui saat setup awal. Tulis alasan dan syarat konkret, bukan "nant
 
 ## Setup
 
-- [ ] **Branch `develop` belum ada di remote.** Alur di `CONTRIBUTING.md` mengandaikan `develop` sebagai
-      tujuan PR fitur. Syarat: buat dari `main` setelah commit awal (`git switch -c develop && git push -u origin develop`).
-- [ ] **Branch protection belum diatur** untuk `main`/`develop` (wajib PR, wajib CI hijau, wajib review
+- [x] **Branch `develop` dibuat di remote** dan dijadikan branch default; `main` diganti nama menjadi
+      `production`.
+- [ ] **Branch protection belum diatur** untuk `production`/`develop` (wajib PR, wajib CI hijau, wajib review
       CODEOWNERS). Hanya admin repo yang bisa mengaturnya di GitHub Settings → Branches.
 - [ ] **CODEOWNERS baru berisi @Ryghas.** Tambahkan reviewer tim web setelah mereka menjadi collaborator.
 - [ ] **`API_BASE_URL` backend belum diketahui.** Selama kosong, beranda menampilkan banner

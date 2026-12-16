@@ -14,14 +14,14 @@ Aturan di bawah disamakan dengan `simasfin-app` (mobile) dan **ditegakkan otomat
 ## Alur Branch
 
 ```
-main ◄── develop ◄── feat/<deskripsi>
-   ▲
-   └──── hotfix/<deskripsi>
+production ◄── develop ◄── feat/<deskripsi>
+     ▲
+     └──── hotfix/<deskripsi>
 ```
 
-- `main` — kode yang siap/sudah rilis.
-- `develop` — integrasi fitur; semua `feat/*` dan `fix/*` masuk ke sini lewat PR.
-- `production`, `staging`, `development` — boleh dipakai untuk lingkungan deploy.
+- `production` — kode yang siap/sudah rilis (pengganti `main`).
+- `develop` — branch default; integrasi fitur, semua `feat/*` dan `fix/*` masuk ke sini lewat PR.
+- `staging`, `development` — boleh dipakai untuk lingkungan deploy.
 
 ### Format nama branch
 
