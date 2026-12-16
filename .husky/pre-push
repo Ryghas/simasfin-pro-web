@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# Validasi nama branch (disamakan dengan simasfin-app).
+# Pola valid: feat/*, fix/*, docs/*, refactor/*, test/*, chore/*, release/*, hotfix/*
+
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+# Branch jangka panjang boleh di-push langsung.
+if [[ "$branch" =~ ^(main|master|develop|development|staging|production)$ ]]; then
+  exit 0
+fi
+
+valid_pattern="^(feat|fix|docs|refactor|test|chore|release|hotfix)/[a-z0-9._-]+$"
+
+if [[ ! "$branch" =~ $valid_pattern ]]; then
+  echo "❌ Nama branch tidak valid: $branch"
+  echo ""
+  echo "Format: <type>/<deskripsi> (huruf kecil, angka, '-', '_', '.')"
+  echo ""
+  echo "Type valid: feat, fix, docs, refactor, test, chore, release, hotfix"
+  echo ""
+  echo "Contoh:"
+  echo "  feat/add-login-screen"
+  echo "  fix/api-timeout-issue"
+  echo "  release/v1.2.0"
+  exit 1
+fi
+
+exit 0

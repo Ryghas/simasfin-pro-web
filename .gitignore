@@ -1,0 +1,56 @@
+# ============ Dependencies ============
+/node_modules
+/.pnp
+.pnp.*
+
+# ============ Next.js ============
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# ============ Testing ============
+/coverage
+
+# ============ Environment (SENSITIVE!) ============
+.env
+.env.*
+!.env.example
+
+# ============ Credentials & secrets ============
+*.pem
+*.key
+*.p12
+credentials.json
+secrets/
+*.secret
+*.secrets
+id_*
+!id_*.md
+
+# ============ Debug & logs ============
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# ============ OS ============
+.DS_Store
+Thumbs.db
+
+# ============ IDE ============
+.idea/
+# .vscode/ sengaja di-commit untuk konsistensi tim
+*.swp
+
+# ============ TypeScript ============
+*.tsbuildinfo
+
+# ============ Deploy ============
+.vercel
+
+# ============ Claude Code ============
+.claude/
+.mcp.json
+CLAUDE.md
