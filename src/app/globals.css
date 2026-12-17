@@ -1,10 +1,9 @@
 @import 'tailwindcss';
+/* Token & kelas komponen desain SimasFin PRO. Di layer components supaya utilitas
+   Tailwind tetap bisa menimpa bila dipakai bersamaan. */
+@import '../styles/simasfin.css' layer(components);
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-body {
-  font-family: var(--font-sans), system-ui, sans-serif;
+  --font-sans: var(--font-inter);
+  --color-brand: var(--red-d);
 }

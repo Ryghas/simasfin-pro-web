@@ -14,7 +14,7 @@ describe('BackendStatusCard', () => {
       />,
     );
 
-    expect(screen.getByTestId('home_alert_backend_unconfigured')).toHaveRole(
+    expect(screen.getByTestId('status_alert_backend_unconfigured')).toHaveRole(
       'alert',
     );
     expect(
@@ -36,7 +36,7 @@ describe('BackendStatusCard', () => {
       />,
     );
 
-    expect(screen.getByTestId('home_alert_backend_down')).toHaveTextContent(
+    expect(screen.getByTestId('status_alert_backend_down')).toHaveTextContent(
       'Server membalas status 503',
     );
     expect(screen.getByText('HTTP_ERROR (503)')).toBeInTheDocument();
@@ -54,7 +54,7 @@ describe('BackendStatusCard', () => {
       />,
     );
 
-    expect(screen.getByTestId('home_card_backend_up')).toHaveTextContent(
+    expect(screen.getByTestId('status_card_backend_up')).toHaveTextContent(
       'Waktu respons 42 ms',
     );
   });

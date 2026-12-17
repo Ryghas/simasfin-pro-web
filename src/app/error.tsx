@@ -23,20 +23,18 @@ export default function ErrorPage({error, retry}: ErrorPageProps) {
     <main
       role="alert"
       data-testid="app_alert_error"
-      className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+      className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
       <h1 className="text-2xl font-semibold">Terjadi kesalahan</h1>
-      <p className="text-zinc-600">
+      <p className="mut">
         Halaman gagal dimuat. Coba lagi; bila masih gagal, laporkan kode di
         bawah ke tim.
       </p>
-      {digest ? (
-        <code className="font-mono text-xs text-zinc-500">{digest}</code>
-      ) : null}
+      {digest ? <code className="font-mono text-xs mut">{digest}</code> : null}
       <button
         type="button"
         onClick={retry}
         data-testid="app_btn_retry"
-        className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700">
+        className="btn btn-p">
         Coba lagi
       </button>
     </main>

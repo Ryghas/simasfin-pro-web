@@ -1,31 +1,24 @@
 import type {Metadata} from 'next';
-import {Geist, Geist_Mono} from 'next/font/google';
+import {Inter} from 'next/font/google';
 
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
-  title: {default: 'Simasfin Pro', template: '%s | Simasfin Pro'},
-  description: 'Simasfin Pro Web',
+  title: {default: 'SimasFin PRO', template: '%s | SimasFin PRO'},
+  description:
+    'Loan Origination System Sinarmas Multifinance untuk analisa dan persetujuan kredit mobil dan motor.',
 };
 
 export default function RootLayout({children}: LayoutProps<'/'>) {
   return (
-    <html
-      lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-white text-zinc-900">
-        {children}
-      </body>
+    <html lang="id" className={inter.variable}>
+      <body>{children}</body>
     </html>
   );
 }

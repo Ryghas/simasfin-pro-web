@@ -13,16 +13,32 @@ Gap yang diketahui saat setup awal. Tulis alasan dan syarat konkret, bukan "nant
 - [ ] **Naikkan approval `develop` ke 1 + wajib review CODEOWNERS** setelah reviewer tim ditambahkan (saat ini
       CODEOWNERS hanya @Ryghas, dan GitHub tidak mengizinkan approve PR sendiri).
 - [ ] **CODEOWNERS baru berisi @Ryghas.** Tambahkan reviewer tim web setelah mereka menjadi collaborator.
-- [ ] **`API_BASE_URL` backend belum diketahui.** Selama kosong, beranda menampilkan banner
+- [ ] **`API_BASE_URL` backend belum diketahui.** Selama kosong, halaman `/status` menampilkan banner
       "Backend belum dikonfigurasi". Syarat: URL backend + path health dari tim backend.
 - [ ] **Node lokal minimal 22.12.** Vitest 5 tidak mendukung Node 20; CI sudah memakai `.nvmrc` (22).
 
 ## Fondasi yang belum dibuat (sengaja, menunggu kebutuhan nyata)
 
-- [ ] **Autentikasi & proteksi route (`proxy.ts`)** — menunggu keputusan apakah web memakai endpoint auth
-      yang sama dengan `simasfin-app` atau SSO internal.
-- [ ] **Design tokens & komponen UI dasar** (`components/ui`) — sebaiknya diturunkan dari `@simasfin/theme`
-      mobile supaya warna/spacing identik. Butuh akses ke repo `simasfin-app`.
+- [ ] **Login masih demo.** `proxy.ts` + sesi cookie bertanda tangan sudah ada, tapi akun berasal dari
+      `features/auth/demo-users.ts` (fiktif, kata sandi `demo123`) dan hanya aktif bila `DEMO_AUTH=true`.
+      Ganti dengan endpoint login backend setelah diputuskan: endpoint auth yang sama dengan `simasfin-app`
+      atau SSO internal.
+- [ ] **Design tokens** saat ini diport dari prototipe "SimasFin PRO Revamp" (`src/styles/simasfin.css`).
+      Selaraskan dengan `@simasfin/theme` mobile bila tim desain meminta satu sumber token.
 - [ ] **Database (Prisma + PostgreSQL)** — tidak dipasang karena web saat ini hanya mengonsumsi backend.
       Tambahkan hanya bila ada modul yang butuh penyimpanan sendiri.
 - [ ] **E2E Playwright** memakai `data-testid` format `page_type_name` — belum ada alur pemakai untuk dites.
+
+## Slicing UI dari prototipe "SimasFin PRO Revamp" (satu PR per menu)
+
+Data di setiap layar masih data contoh sampai endpoint backend tersedia.
+
+- [x] Fondasi: token desain, login, sidebar + topbar, dialog keluar.
+- [ ] Dashboard.
+- [ ] Pekerjaan Saya: Worklist, Antrian / Assign ke CA, Sudah Diproses, Reassign.
+- [ ] Pengajuan: Semua Pengajuan + workspace kasus.
+- [ ] Laporan: Pipeline & TAT, Ringkasan Status.
+- [ ] Pengaturan: Matriks Kewenangan, SLA, Target KPI, Cuti & Delegasi, Pointing, Hak Akses, Log Email, Audit Trail.
+- [ ] Topbar: pencarian global dan lonceng notifikasi SLA. Menunggu data pengajuan (PR Pengajuan / Pekerjaan Saya),
+      karena tanpa data keduanya tidak punya isi.
+- [ ] Logout otomatis setelah 15 menit tidak aktif + peringatan hitung mundur (ada di prototipe).

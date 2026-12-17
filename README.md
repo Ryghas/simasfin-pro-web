@@ -35,8 +35,13 @@ cp .env.example .env.local
 pnpm dev              # http://localhost:3000
 ```
 
-Halaman beranda menampilkan status koneksi ke backend. Selama `API_BASE_URL` belum diisi, halaman
-menampilkan banner kuning **"Backend belum dikonfigurasi"**, bukan data palsu.
+Untuk masuk selama endpoint login backend belum ada, isi `DEMO_AUTH=true` dan `SESSION_SECRET`
+(minimal 32 karakter, mis. `openssl rand -base64 32`) di `.env.local`, lalu pilih salah satu akun demo
+di halaman `/login` (semua fiktif, kata sandi `demo123`). Tanpa kedua nilai itu, login menampilkan pesan
+"Login belum aktif".
+
+Halaman `/status` (tanpa login) menampilkan status koneksi ke backend. Selama `API_BASE_URL` belum diisi,
+halaman itu menampilkan banner kuning **"Backend belum dikonfigurasi"**, bukan data palsu.
 
 ---
 
@@ -77,10 +82,16 @@ Semua env **server-only** (tanpa prefix `NEXT_PUBLIC_`) dan divalidasi Zod di `s
 src/
 ├── app/                         # Route (App Router)
 │   ├── layout.tsx               # Root layout, metadata, font
-│   ├── page.tsx                 # Beranda — ViewModel server (status backend)
-│   ├── _components/             # View kolokasi route (belum dipakai layar lain)
+│   ├── page.tsx                 # Redirect ke /dashboard
+│   ├── (auth)/login/            # Halaman masuk
+│   ├── (app)/                   # Halaman setelah login: layout = sidebar + topbar
+│   │   ├── _components/         # View kolokasi route (belum dipakai layar lain)
+│   │   └── dashboard/ …         # Satu folder per menu
+│   ├── status/                  # Status koneksi backend (publik)
 │   ├── api/health/route.ts      # Health check untuk load balancer / uptime monitor
 │   └── loading.tsx · error.tsx · not-found.tsx
+├── proxy.ts                     # Redirect ke /login bila belum ada cookie sesi
+├── styles/simasfin.css          # Token + kelas komponen dari prototipe desain
 │
 ├── components/                  # View bersama — atomic design
 │   ├── ui/                      # atoms
@@ -126,7 +137,7 @@ Aturan inti:
    `INVALID_RESPONSE`, bukan data setengah jadi ke UI.
 5. Kegagalan wajib terlihat pemakai. Tidak ada `catch` yang menelan error diam-diam.
 
-Contoh referensi lengkap ada di modul `features/health` + `app/page.tsx`.
+Contoh referensi lengkap ada di modul `features/health` + `app/status/page.tsx`.
 
 > Repo ini **belum** memakai database. Jika modul butuh penyimpanan sendiri, gunakan Prisma +
 > PostgreSQL (lihat `TODO.md`).

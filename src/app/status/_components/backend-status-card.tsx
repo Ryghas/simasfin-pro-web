@@ -1,7 +1,7 @@
 import type {BackendHealth} from '@/features/health/schema';
 import {buildTestId} from '@/lib/test-id';
 
-const PAGE = 'home';
+const PAGE = 'status';
 
 interface BackendStatusCardProps {
   health: BackendHealth;
