@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import {OkIcon} from '@/components/ui/icons';
+import {Pill} from '@/components/ui/pill';
 import type {AlertVM} from '@/features/dashboard/view-model';
 import {buildTestId} from '@/lib/test-id';
 
@@ -24,7 +25,7 @@ export function AlertsCard({alerts}: {alerts: AlertVM[]}) {
       data-testid={buildTestId('dashboard', 'list', 'alerts')}>
       <div className="ch">
         <h2>Perlu ditindak</h2>
-        <span className="pill p-red">{alerts.length}</span>
+        <Pill tone="red">{alerts.length}</Pill>
       </div>
       <ul>
         {alerts.slice(0, MAX).map((alert, index) => (

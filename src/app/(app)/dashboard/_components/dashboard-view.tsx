@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
 
+import {ButtonLink} from '@/components/ui/button';
 import {InfoIcon} from '@/components/ui/icons';
+import {Pill} from '@/components/ui/pill';
 import type {
   DashboardVM,
   ManagementDashboard,
@@ -102,9 +104,13 @@ function PersonalView({data}: {data: PersonalDashboard}) {
                     </td>
                     <td>
                       {row.onLeave ? (
-                        <span className="pill p-amber xs">Cuti</span>
+                        <Pill tone="amber" size="xs">
+                          Cuti
+                        </Pill>
                       ) : (
-                        <span className="pill p-green xs">Aktif</span>
+                        <Pill tone="green" size="xs">
+                          Aktif
+                        </Pill>
                       )}
                     </td>
                     <td className="num r">{row.worklist}</td>
@@ -169,12 +175,13 @@ function ManagementView({data}: {data: ManagementDashboard}) {
             ) : null}
             .
           </div>
-          <Link
+          <ButtonLink
             href="/pekerjaan/worklist"
-            className="btn btn-o sm"
+            variant="outline"
+            size="sm"
             style={{marginLeft: 'auto'}}>
             Buka worklist
-          </Link>
+          </ButtonLink>
         </div>
       ) : null}
       {data.alerts ? <AlertsCard alerts={data.alerts} /> : null}

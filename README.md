@@ -94,8 +94,8 @@ src/
 ├── styles/simasfin.css          # Token + kelas komponen dari prototipe desain
 │
 ├── components/                  # View bersama — atomic design
-│   ├── ui/                      # atoms: Button/ButtonLink, Input/Select, ikon.
-│   │                            # Jangan tulis class btn/inp/sel mentah di layar.
+│   ├── ui/                      # atoms: Button/ButtonLink, Pill, Input/Select, ikon.
+│   │                            # Jangan tulis class btn/pill/inp/sel mentah di layar.
 │   ├── molecules/
 │   ├── organisms/
 │   └── templates/

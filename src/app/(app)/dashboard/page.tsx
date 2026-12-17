@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {Suspense} from 'react';
 
+import {Pill} from '@/components/ui/pill';
 import {getCurrentUser} from '@/features/auth/queries';
 import {PeriodParamsSchema} from '@/features/dashboard/period';
 import {getDashboard} from '@/features/dashboard/queries';
@@ -36,12 +37,11 @@ async function DashboardContent({searchParams}: PageProps<'/dashboard'>) {
         </div>
         {isSample ? (
           <div className="act">
-            <span
-              className="pill p-gray"
+            <Pill
               title="Angka dihitung dari data contoh fiktif sampai endpoint backend tersedia."
               data-testid={buildTestId(PAGE, 'lbl', 'sample_data')}>
               Data contoh
-            </span>
+            </Pill>
           </div>
         ) : null}
       </div>

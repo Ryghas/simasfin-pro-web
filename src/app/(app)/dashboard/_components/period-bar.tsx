@@ -3,6 +3,7 @@
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useTransition} from 'react';
 
+import {Input, Select} from '@/components/ui/input';
 import {PERIOD_OPTIONS, type PeriodKey} from '@/features/dashboard/period';
 import {buildTestId} from '@/lib/test-id';
 
@@ -42,8 +43,8 @@ export function PeriodBar({periodKey, from, to, rangeLabel}: PeriodBarProps) {
       <label className="sm" htmlFor="per-k">
         Periode
       </label>
-      <select
-        className="sel sm"
+      <Select
+        size="sm"
         id="per-k"
         style={{width: 'auto'}}
         value={periodKey}
@@ -60,12 +61,12 @@ export function PeriodBar({periodKey, from, to, rangeLabel}: PeriodBarProps) {
             {label}
           </option>
         ))}
-      </select>
+      </Select>
       {periodKey === 'custom' ? (
         <>
-          <input
+          <Input
             type="date"
-            className="inp sm"
+            size="sm"
             style={{width: 'auto'}}
             aria-label="Dari tanggal"
             value={from}
@@ -76,9 +77,9 @@ export function PeriodBar({periodKey, from, to, rangeLabel}: PeriodBarProps) {
             data-testid={buildTestId('dashboard', 'input', 'period_from')}
           />
           <span className="sm mut">s/d</span>
-          <input
+          <Input
             type="date"
-            className="inp sm"
+            size="sm"
             style={{width: 'auto'}}
             aria-label="Sampai tanggal"
             value={to}

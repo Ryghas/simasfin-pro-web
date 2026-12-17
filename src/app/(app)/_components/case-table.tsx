@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import {Pill} from '@/components/ui/pill';
 import {caseHref, type CaseRowVM} from '@/features/pengajuan/case-view';
 
 import {ClickableRow} from './clickable-row';
@@ -39,11 +40,12 @@ export function CaseTable({
                   </Link>
                   <div className="sm mut">{row.name}</div>
                   {row.returnedFrom ? (
-                    <span
-                      className="pill p-amber xs"
+                    <Pill
+                      tone="amber"
+                      size="xs"
                       title={row.returnTitle ?? undefined}>
                       ↩ dari {row.returnedFrom}
-                    </span>
+                    </Pill>
                   ) : null}
                 </td>
                 <td>
@@ -60,19 +62,21 @@ export function CaseTable({
                 <td className="num r nw">{row.principal}</td>
                 <td>
                   {row.deviation ? (
-                    <span className="pill p-amber">Deviasi</span>
+                    <Pill tone="amber">Deviasi</Pill>
                   ) : (
-                    <span className="pill p-green">Normal</span>
+                    <Pill tone="green">Normal</Pill>
                   )}
                 </td>
                 <td>
                   {row.caRecommendation ? (
-                    <span
-                      className={`pill ${row.caRecommendation === 'RECOMMENDED' ? 'p-green' : 'p-red'}`}>
+                    <Pill
+                      tone={
+                        row.caRecommendation === 'RECOMMENDED' ? 'green' : 'red'
+                      }>
                       {row.caRecommendation === 'RECOMMENDED'
                         ? 'Rekomendasi'
                         : 'Tidak rekomendasi'}
-                    </span>
+                    </Pill>
                   ) : (
                     <span className="mut">–</span>
                   )}
