@@ -3,9 +3,9 @@
 import Link from 'next/link';
 
 import {ConfirmDialog} from '@/components/molecules/confirm-dialog';
-import {Button} from '@/components/ui/button';
-import {Pill} from '@/components/ui/pill';
-import {Toast} from '@/components/ui/toast';
+import {Button} from '@/components/atoms/button';
+import {Pill} from '@/components/atoms/pill';
+import {Toast} from '@/components/atoms/toast';
 import {caseHref} from '@/features/pengajuan/case-view';
 import type {QueueVM} from '@/features/pekerjaan/view-model';
 import {useTakeCase} from '@/features/pekerjaan/use-take-case';

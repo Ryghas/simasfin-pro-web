@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {Suspense} from 'react';
 
-import {InfoIcon, LeftIcon, WarnIcon} from '@/components/ui/icons';
-import {Pill} from '@/components/ui/pill';
+import {InfoIcon, LeftIcon, WarnIcon} from '@/components/atoms/icons';
+import {Pill} from '@/components/atoms/pill';
 import {getCurrentUser} from '@/features/auth/queries';
 import {getCaseDetail} from '@/features/pengajuan/queries';
 import {cx} from '@/lib/class-names';

@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {Suspense} from 'react';
 
-import {Pill} from '@/components/ui/pill';
+import {Pill} from '@/components/atoms/pill';
 import {getCurrentUser} from '@/features/auth/queries';
 import {PeriodParamsSchema} from '@/features/dashboard/period';
 import {getDashboard} from '@/features/dashboard/queries';

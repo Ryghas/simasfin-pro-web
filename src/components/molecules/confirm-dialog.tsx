@@ -2,8 +2,8 @@
 
 import {useId, type ReactNode} from 'react';
 
-import {Button} from '@/components/ui/button';
-import {WarnIcon} from '@/components/ui/icons';
+import {Button} from '@/components/atoms/button';
+import {WarnIcon} from '@/components/atoms/icons';
 
 import {Modal} from './modal';
 

@@ -4,10 +4,10 @@ import Link from 'next/link';
 import {useId} from 'react';
 
 import {Modal} from '@/components/molecules/modal';
-import {Button} from '@/components/ui/button';
-import {Select} from '@/components/ui/input';
-import {Pill} from '@/components/ui/pill';
-import {Toast} from '@/components/ui/toast';
+import {Button} from '@/components/atoms/button';
+import {Select} from '@/components/atoms/input';
+import {Pill} from '@/components/atoms/pill';
+import {Toast} from '@/components/atoms/toast';
 import {caseHref} from '@/features/pengajuan/case-view';
 import {useReassign} from '@/features/pekerjaan/use-reassign';
 import type {ReassignRowVM, ReassignVM} from '@/features/pekerjaan/view-model';

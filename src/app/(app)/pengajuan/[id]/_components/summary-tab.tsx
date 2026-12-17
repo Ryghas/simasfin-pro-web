@@ -1,5 +1,5 @@
-import {WarnIcon} from '@/components/ui/icons';
-import {Pill} from '@/components/ui/pill';
+import {WarnIcon} from '@/components/atoms/icons';
+import {Pill} from '@/components/atoms/pill';
 import type {CaseDetailVM} from '@/features/pengajuan/case-detail';
 
 const RAC_ICON = {ok: '✓', warn: '!', bad: '×'} as const;

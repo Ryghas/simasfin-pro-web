@@ -7,7 +7,7 @@ import {
   type SelectFilterDef,
 } from '@/components/molecules/filter-bar';
 import {Segmented} from '@/components/molecules/segmented';
-import {InfoIcon} from '@/components/ui/icons';
+import {InfoIcon} from '@/components/atoms/icons';
 import {getCurrentUser} from '@/features/auth/queries';
 import type {SessionUser} from '@/features/auth/schema';
 import {single} from '@/features/pengajuan/list-params';

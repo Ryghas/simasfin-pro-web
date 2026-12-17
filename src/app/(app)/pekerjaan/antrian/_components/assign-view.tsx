@@ -4,10 +4,10 @@ import Link from 'next/link';
 
 import {ConfirmDialog} from '@/components/molecules/confirm-dialog';
 import {Pagination} from '@/components/molecules/pagination';
-import {Button} from '@/components/ui/button';
-import {Select} from '@/components/ui/input';
-import {Pill} from '@/components/ui/pill';
-import {Toast} from '@/components/ui/toast';
+import {Button} from '@/components/atoms/button';
+import {Select} from '@/components/atoms/input';
+import {Pill} from '@/components/atoms/pill';
+import {Toast} from '@/components/atoms/toast';
 import {caseHref} from '@/features/pengajuan/case-view';
 import {useAssignBoard} from '@/features/pekerjaan/use-assign-board';
 import type {AssignVM} from '@/features/pekerjaan/view-model';

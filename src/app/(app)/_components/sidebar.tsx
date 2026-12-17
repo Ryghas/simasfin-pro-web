@@ -11,7 +11,7 @@ import {
   DocIcon,
   GearIcon,
   InboxIcon,
-} from '@/components/ui/icons';
+} from '@/components/atoms/icons';
 import {
   activeGroupId,
   type NavGroup,
