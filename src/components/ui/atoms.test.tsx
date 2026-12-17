@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest';
 
 import {Button, ButtonLink} from './button';
 import {Input, Select} from './input';
+import {Pill} from './pill';
 
 describe('atom UI', () => {
   it('Button default primary dan type="button" supaya tidak submit form', () => {
@@ -32,6 +33,17 @@ describe('atom UI', () => {
     const link = screen.getByRole('link', {name: 'Kembali'});
     expect(link.className).toBe('btn btn-o');
     expect(link.getAttribute('href')).toBe('/dashboard');
+  });
+
+  it('Pill memetakan tone, ukuran, dan titik status', () => {
+    const {container} = render(
+      <Pill tone="red" size="xs" dot>
+        Lewat 2 j
+      </Pill>,
+    );
+    const pill = container.querySelector('span.pill');
+    expect(pill?.className).toBe('pill p-red xs');
+    expect(pill?.querySelector('.dot')).not.toBeNull();
   });
 
   it('Input dan Select memakai class prototipe dan ukuran kecil', () => {

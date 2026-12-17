@@ -97,3 +97,11 @@ export function WarnIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function OkIcon(props: IconProps) {
+  return (
+    <Svg size={18} strokeWidth={2.4} {...props}>
+      <path d="M5 12.5 10 17 19 7" />
+    </Svg>
+  );
+}

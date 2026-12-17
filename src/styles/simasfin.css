@@ -2925,3 +2925,59 @@ button.kpi:hover {
   color: var(--bad);
   font-weight: 600;
 }
+
+/* Adaptor: di prototipe navigasi memakai <button onclick>, di aplikasi memakai <a> (next/link). */
+a.kpi {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.kpi:hover {
+  border-color: var(--red-t);
+}
+.bar > a {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: var(--tx);
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bar > a::after {
+  content: '›';
+  color: var(--mut);
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+.bar > a:hover {
+  color: var(--red-t);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.alerts li a {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  color: var(--tx);
+  text-decoration: none;
+}
+.alerts li a:hover {
+  background: var(--hover);
+}
+a.lnk {
+  color: var(--ink);
+}
+.tbl tr.click a.rowfill {
+  color: inherit;
+  text-decoration: none;
+}
