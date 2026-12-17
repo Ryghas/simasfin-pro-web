@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
+import {connection} from 'next/server';
 import {Suspense} from 'react';
 
 import {InfoIcon, LeftIcon, WarnIcon} from '@/components/ui/icons';
@@ -148,10 +149,26 @@ async function CaseWorkspace({
   );
 }
 
+/**
+ * Penanda dinamis: judul tab memakai nomor aplikasi dari `params`, dan halaman
+ * ini memang per-request (sesi, cakupan cabang). Tanpa penanda, Cache
+ * Components menolak generateMetadata() yang membaca params, baik saat build
+ * maupun saat validasi prefetch di dev.
+ */
+async function DynamicMarker() {
+  await connection();
+  return null;
+}
+
 export default function CaseWorkspacePage(props: PageProps<'/pengajuan/[id]'>) {
   return (
-    <Suspense fallback={<PageHeaderSkeleton title="Memuat pengajuan" />}>
-      <CaseWorkspace {...props} />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <DynamicMarker />
+      </Suspense>
+      <Suspense fallback={<PageHeaderSkeleton title="Memuat pengajuan" />}>
+        <CaseWorkspace {...props} />
+      </Suspense>
+    </>
   );
 }
