@@ -124,6 +124,13 @@ export function Sidebar({groups}: {groups: NavGroup[]}) {
                           `nav_${item.href}`,
                         )}>
                         {item.label}
+                        {item.count ? (
+                          <span
+                            className="cnt"
+                            aria-label={`${item.count} kasus`}>
+                            {item.count}
+                          </span>
+                        ) : null}
                       </Link>
                     );
                   })}

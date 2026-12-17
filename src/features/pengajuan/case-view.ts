@@ -78,3 +78,38 @@ export function caseRowVM(c: Case, now: number): CaseRowVM {
           : null,
   };
 }
+
+export type StatusTone = 'gray' | 'red' | 'green' | 'blue';
+
+export interface StatusVM {
+  tone: StatusTone;
+  label: string;
+  /** Status asli sistem (Pega), ditampilkan sebagai tooltip. */
+  title: string;
+}
+
+/** Status pengajuan dalam bahasa pemakai (stPill di prototipe). */
+export function statusVM(c: Case): StatusVM {
+  const title = `Status Pega: ${c.status}`;
+  if (c.stage === 'CANCEL') {
+    return {tone: 'gray', label: 'Dibatalkan', title};
+  }
+  if (c.stage === 'REJ') {
+    return {tone: 'red', label: 'Ditolak', title};
+  }
+  if (c.stage === 'DONE') {
+    return {tone: 'green', label: 'Disetujui & cair', title};
+  }
+  if (c.stage === 'DISB') {
+    return {tone: 'green', label: 'Menunggu pencairan', title};
+  }
+  const stage = STAGES[c.stage];
+  if (stage.system) {
+    return {tone: 'gray', label: 'Diproses sistem', title};
+  }
+  return {
+    tone: 'blue',
+    label: `Menunggu ${stage.short ?? stage.label}`,
+    title,
+  };
+}

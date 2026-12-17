@@ -33,8 +33,8 @@ const ReturnSchema = z.object({
 
 /**
  * Kontrak satu pengajuan. Baru berisi field yang dipakai layar yang sudah
- * di-slice; field lain dari snapshot dibuang saat parse dan ditambahkan
- * per menu (Worklist, workspace kasus, dst.).
+ * di-slice (Dashboard, Pekerjaan Saya); field lain dari snapshot dibuang saat
+ * parse dan ditambahkan per menu (workspace kasus, dst.).
  */
 export const CaseSchema = z.object({
   id: z.string(),
@@ -63,8 +63,33 @@ export const CaseSchema = z.object({
   banding: z.object({at: z.number()}).nullable().optional(),
   hold: z.array(HoldEntrySchema),
   tl: z.array(TimelineEntrySchema),
+  /** Posisi kasus sekarang dalam bahasa bisnis (mis. "CC Credit Ops Div Head"). */
+  pos: z.string(),
+  /** Paket program kredit (mis. "Program Mudah Cair"). */
+  paket: z.string(),
+  /** Pemakai (key) yang pernah memutus kasus ini → menu Sudah Diproses. */
+  handled: z.record(z.string(), z.number()),
+  /** CA yang pernah memegang kasus (key), ditampilkan saat kasus kembali ke antrian. */
+  analyst: z.string().nullish(),
+  /** Marketing (CMO / marketing showroom) yang memegang aplikasi. */
+  cmo: z.string(),
+  /** Surveyor pilihan; kosong = surveyor default dari pembagian cabang. */
+  surveyor: z.string().optional(),
+  /** Riwayat pengembalian; dipakai untuk status CA "RFU". */
+  revs: z.array(z.object({to: z.string()})),
+  /** Penugasan terakhir (cara & waktu), ditampilkan di layar Assign ke CA. */
+  asg: z
+    .object({
+      mode: HoldEntrySchema.shape.mode,
+      by: z.string(),
+      to: z.string(),
+      at: z.number(),
+      stage: StageSchema,
+    })
+    .nullish(),
 });
 export type Case = z.infer<typeof CaseSchema>;
+export type HoldEntry = z.infer<typeof HoldEntrySchema>;
 
 export const CaseFileSchema = z.object({
   now: z.number(),

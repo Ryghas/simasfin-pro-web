@@ -7,7 +7,7 @@ import {logout} from '@/features/auth/actions';
 import {initials, type SessionUser} from '@/features/auth/schema';
 import {buildTestId} from '@/lib/test-id';
 
-import {ConfirmDialog} from './confirm-dialog';
+import {ConfirmDialog} from '@/components/molecules/confirm-dialog';
 import {useNavHidden, useShell} from './use-shell';
 
 const PAGE = 'shell';

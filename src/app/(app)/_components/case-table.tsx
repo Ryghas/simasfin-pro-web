@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type {ReactNode} from 'react';
 
 import {Pill} from '@/components/ui/pill';
 import {caseHref, type CaseRowVM} from '@/features/pengajuan/case-view';
@@ -13,7 +14,7 @@ export function CaseTable({
   testId,
 }: {
   rows: CaseRowVM[];
-  empty: string;
+  empty: ReactNode;
   testId?: string;
 }) {
   return (

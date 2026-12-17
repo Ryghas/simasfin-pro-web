@@ -793,7 +793,10 @@ input[type='checkbox'] {
   gap: 2px;
   flex-wrap: wrap;
 }
-.seg button {
+.seg :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   border: 0;
   background: transparent;
   border-radius: var(--r-sm);
@@ -801,7 +804,7 @@ input[type='checkbox'] {
   font-weight: 600;
   color: var(--gray-t);
 }
-.seg button.on {
+.seg :is(button, a).on {
   background: var(--red-s);
   color: var(--red-t);
 }
@@ -902,7 +905,11 @@ input[type='checkbox'] {
   gap: 4px;
   align-items: center;
 }
-.pager button {
+.pager :is(button, a, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-width: 28px;
   height: 28px;
   border: 0;
@@ -912,11 +919,11 @@ input[type='checkbox'] {
   color: var(--gray-t);
   padding: 0 6px;
 }
-.pager button.on {
+.pager :is(button, a).on {
   background: var(--red-d);
   color: #fff;
 }
-.pager button[disabled] {
+.pager :is(button[disabled], span[aria-disabled]) {
   opacity: 0.35;
   cursor: default;
 }
