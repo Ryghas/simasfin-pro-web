@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import {Select} from '@/components/ui/input';
+import {Select} from '@/components/atoms/input';
 import {useUrlParams} from '@/lib/use-url-params';
 
 const PAGE_SIZES = [10, 20, 50, 0];

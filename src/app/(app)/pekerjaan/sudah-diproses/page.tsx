@@ -4,7 +4,7 @@ import {Suspense} from 'react';
 
 import {FilterBar} from '@/components/molecules/filter-bar';
 import {Pagination} from '@/components/molecules/pagination';
-import {Pill} from '@/components/ui/pill';
+import {Pill} from '@/components/atoms/pill';
 import {getCurrentUser} from '@/features/auth/queries';
 import {caseHref} from '@/features/pengajuan/case-view';
 import {getDoneList} from '@/features/pekerjaan/queries';

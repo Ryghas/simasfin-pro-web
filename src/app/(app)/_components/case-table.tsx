@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
 
-import {Pill} from '@/components/ui/pill';
+import {Pill} from '@/components/atoms/pill';
 import {caseHref, type CaseRowVM} from '@/features/pengajuan/case-view';
 
 import {ClickableRow} from './clickable-row';

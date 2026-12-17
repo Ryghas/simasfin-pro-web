@@ -1,8 +1,8 @@
 'use client';
 
-import {Button} from '@/components/ui/button';
-import {SearchIcon} from '@/components/ui/icons';
-import {Input, Select} from '@/components/ui/input';
+import {Button} from '@/components/atoms/button';
+import {SearchIcon} from '@/components/atoms/icons';
+import {Input, Select} from '@/components/atoms/input';
 import {useUrlParams} from '@/lib/use-url-params';
 
 export interface SelectFilterDef {

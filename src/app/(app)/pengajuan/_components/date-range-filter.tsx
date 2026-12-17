@@ -1,6 +1,6 @@
 'use client';
 
-import {Input} from '@/components/ui/input';
+import {Input} from '@/components/atoms/input';
 import {useUrlParams} from '@/lib/use-url-params';
 
 /** Rentang tanggal pengajuan (?dari=&sampai=, format YYYY-MM-DD). */

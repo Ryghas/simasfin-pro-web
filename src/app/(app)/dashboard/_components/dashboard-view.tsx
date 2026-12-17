@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
 
-import {ButtonLink} from '@/components/ui/button';
-import {InfoIcon} from '@/components/ui/icons';
-import {Pill} from '@/components/ui/pill';
+import {ButtonLink} from '@/components/atoms/button';
+import {InfoIcon} from '@/components/atoms/icons';
+import {Pill} from '@/components/atoms/pill';
 import type {
   DashboardVM,
   ManagementDashboard,

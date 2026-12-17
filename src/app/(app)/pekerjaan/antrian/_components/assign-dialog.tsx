@@ -3,7 +3,7 @@
 import {useId, useState} from 'react';
 
 import {Modal} from '@/components/molecules/modal';
-import {Button} from '@/components/ui/button';
+import {Button} from '@/components/atoms/button';
 import type {AssignRowVM, CaOptionVM} from '@/features/pekerjaan/view-model';
 import {buildTestId} from '@/lib/test-id';
 

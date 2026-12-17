@@ -2,9 +2,9 @@
 
 import {useActionState, useEffect, useRef, useState} from 'react';
 
-import {Button} from '@/components/ui/button';
-import {InfoIcon, WarnIcon} from '@/components/ui/icons';
-import {Input} from '@/components/ui/input';
+import {Button} from '@/components/atoms/button';
+import {InfoIcon, WarnIcon} from '@/components/atoms/icons';
+import {Input} from '@/components/atoms/input';
 import {login} from '@/features/auth/actions';
 import type {LoginState} from '@/features/auth/schema';
 import {buildTestId} from '@/lib/test-id';

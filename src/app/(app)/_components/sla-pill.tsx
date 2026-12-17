@@ -1,4 +1,4 @@
-import {Pill, type PillTone} from '@/components/ui/pill';
+import {Pill, type PillTone} from '@/components/atoms/pill';
 import type {SlaVM} from '@/features/pengajuan/case-view';
 
 const TONE: Record<SlaVM['state'], PillTone> = {

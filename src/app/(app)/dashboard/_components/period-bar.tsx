@@ -3,7 +3,7 @@
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useTransition} from 'react';
 
-import {Input, Select} from '@/components/ui/input';
+import {Input, Select} from '@/components/atoms/input';
 import {PERIOD_OPTIONS, type PeriodKey} from '@/features/dashboard/period';
 import {buildTestId} from '@/lib/test-id';
 

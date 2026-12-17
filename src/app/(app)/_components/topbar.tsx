@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 
-import {ChevronIcon, LeftIcon} from '@/components/ui/icons';
+import {ChevronIcon, LeftIcon} from '@/components/atoms/icons';
 import {logout} from '@/features/auth/actions';
 import {initials, type SessionUser} from '@/features/auth/schema';
 import {buildTestId} from '@/lib/test-id';

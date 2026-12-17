@@ -1,4 +1,4 @@
-import {Pill} from '@/components/ui/pill';
+import {Pill} from '@/components/atoms/pill';
 import type {CaseDetailVM} from '@/features/pengajuan/case-detail';
 
 /** Kartu Alur persetujuan: semua tahap, posisi sekarang, catatan pengembalian. */

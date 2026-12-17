@@ -3,7 +3,7 @@ import {Suspense} from 'react';
 
 import {FilterBar} from '@/components/molecules/filter-bar';
 import {Pagination} from '@/components/molecules/pagination';
-import {ButtonLink} from '@/components/ui/button';
+import {ButtonLink} from '@/components/atoms/button';
 import {getCurrentUser} from '@/features/auth/queries';
 import {getWorklist} from '@/features/pekerjaan/queries';
 import {yesNoOptions} from '@/features/pekerjaan/view-model';

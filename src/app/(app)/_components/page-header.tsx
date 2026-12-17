@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 
-import {Pill} from '@/components/ui/pill';
+import {Pill} from '@/components/atoms/pill';
 import {buildTestId} from '@/lib/test-id';
 
 /** Judul halaman (.ph di prototipe) + penanda data contoh + aksi kanan. */

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import {OkIcon} from '@/components/ui/icons';
-import {Pill} from '@/components/ui/pill';
+import {OkIcon} from '@/components/atoms/icons';
+import {Pill} from '@/components/atoms/pill';
 import type {AlertVM} from '@/features/dashboard/view-model';
 import {buildTestId} from '@/lib/test-id';
 

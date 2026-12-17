@@ -1,8 +1,8 @@
 'use client';
 
 import {ConfirmDialog} from '@/components/molecules/confirm-dialog';
-import {Button} from '@/components/ui/button';
-import {Toast} from '@/components/ui/toast';
+import {Button} from '@/components/atoms/button';
+import {Toast} from '@/components/atoms/toast';
 import {useTakeCase} from '@/features/pekerjaan/use-take-case';
 import {buildTestId} from '@/lib/test-id';
 

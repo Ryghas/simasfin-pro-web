@@ -1,4 +1,4 @@
-import {Pill} from '@/components/ui/pill';
+import {Pill} from '@/components/atoms/pill';
 import type {CaseDetailVM} from '@/features/pengajuan/case-detail';
 
 const STEP_ICON = {done: '✓', ret: '↩', rej: '×', asg: '→'} as const;
