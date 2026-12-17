@@ -4,8 +4,8 @@ export default function Loading() {
       role="status"
       aria-label="Memuat"
       data-testid="app_icon_loading"
-      className="flex flex-1 items-center justify-center">
-      <span className="size-8 animate-spin rounded-full border-4 border-zinc-200 border-t-zinc-700" />
+      className="flex min-h-[40vh] items-center justify-center">
+      <span className="size-8 animate-spin rounded-full border-4 border-[var(--line)] border-t-[var(--red-d)]" />
     </div>
   );
 }
