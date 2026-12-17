@@ -22,6 +22,23 @@ const HoldEntrySchema = z.object({
   from: z.string().optional(),
 });
 
+const SlikFacilitySchema = z.object({
+  lemb: z.string(),
+  jenis: z.string(),
+  plafon: z.number(),
+  baki: z.number(),
+  kol: z.number(),
+  dpd: z.number(),
+  agunan: z.boolean(),
+});
+export type SlikFacility = z.infer<typeof SlikFacilitySchema>;
+
+const SchemeSchema = z.object({
+  dp: z.number(),
+  tenor: z.number(),
+  inst: z.number(),
+});
+
 const ReturnSchema = z.object({
   from: z.union([StageSchema, z.literal('RFU')]),
   to: z.string(),
@@ -76,7 +93,16 @@ export const CaseSchema = z.object({
   /** Surveyor pilihan; kosong = surveyor default dari pembagian cabang. */
   surveyor: z.string().optional(),
   /** Riwayat pengembalian; dipakai untuk status CA "RFU". */
-  revs: z.array(z.object({to: z.string()})),
+  revs: z.array(
+    z.object({
+      from: z.string(),
+      to: z.string(),
+      kind: z.string(),
+      by: z.string(),
+      note: z.string(),
+      at: z.number(),
+    }),
+  ),
   /** Penugasan terakhir (cara & waktu), ditampilkan di layar Assign ke CA. */
   asg: z
     .object({
@@ -87,6 +113,54 @@ export const CaseSchema = z.object({
       stage: StageSchema,
     })
     .nullish(),
+
+  // ---- Workspace kasus (Ringkasan, risiko, alur persetujuan) ----
+  nik: z.string(),
+  cat: z.enum(['NEW CUSTOMER', 'REPEAT ORDER']),
+  fin: z.enum(['Leaseback', 'Jual Beli']),
+  dealer: z.string(),
+  otr: z.number(),
+  mrp: z.number(),
+  dp: z.number(),
+  tenor: z.number(),
+  inst: z.number(),
+  rate: z.number(),
+  dsr: z.number(),
+  proposed: SchemeSchema,
+  proposal: SchemeSchema.extend({from: z.string()}).nullish(),
+  appScore: z.number(),
+  smfScore: z.number(),
+  dob: z.string(),
+  marital: z.string(),
+  jobGrp: z.string(),
+  bpkb: z.enum(['SENDIRI', 'ORANG LAIN']),
+  bl: z.string(),
+  veh: z.object({
+    brand: z.string(),
+    type: z.string(),
+    sub: z.string(),
+    y: z.number(),
+  }),
+  slik: z.array(SlikFacilitySchema),
+  slikSp: z.array(SlikFacilitySchema).nullish(),
+  rapindo: z.string(),
+  rapOk: z.boolean().nullish(),
+  /** Approval terakhir menurut skema awal (mis. "Dept Head"). */
+  fin0: z.string().nullish(),
+  /** Snapshot matriks kewenangan saat kasus masuk Credit Committee. */
+  snap: z
+    .object({
+      mx: z.record(
+        z.string(),
+        z.record(z.string(), z.union([z.number(), z.literal('INF')])),
+      ),
+      dm: z.record(z.string(), z.string()),
+    })
+    .nullish(),
+  notes: z.record(z.string(), z.string()),
+  rejBy: z.string().nullish(),
+  rfuFrom: StageSchema.nullish(),
+  schemaNext: StageSchema.nullish(),
 });
 export type Case = z.infer<typeof CaseSchema>;
 export type HoldEntry = z.infer<typeof HoldEntrySchema>;

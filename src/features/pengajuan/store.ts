@@ -7,6 +7,8 @@ interface CaseStore {
   /** Jam data contoh. Maju sedikit tiap perubahan supaya urutan riwayat benar. */
   now: number;
   cases: Case[];
+  /** Schema yang dipakai saat parse; berbeda = kontrak berubah, muat ulang. */
+  schema: typeof CaseFileSchema;
 }
 
 const TICK_MS = 60_000;
@@ -23,10 +25,17 @@ const globalStore = globalThis as typeof globalThis & {
  * (lihat TODO.md).
  */
 export function caseStore(): CaseStore {
-  globalStore.__simasfinCaseStore ??= (() => {
+  // Saat dev, edit schema me-reload modul ini tapi globalThis tetap; tanpa
+  // cek ini store lama (hasil parse kontrak lama) terus dipakai dan field
+  // baru tampil kosong.
+  if (globalStore.__simasfinCaseStore?.schema !== CaseFileSchema) {
     const file = CaseFileSchema.parse(sample);
-    return {now: file.now, cases: structuredClone(file.cases)};
-  })();
+    globalStore.__simasfinCaseStore = {
+      now: file.now,
+      cases: structuredClone(file.cases),
+      schema: CaseFileSchema,
+    };
+  }
   return globalStore.__simasfinCaseStore;
 }
 

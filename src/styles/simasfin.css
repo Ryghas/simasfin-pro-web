@@ -1085,7 +1085,9 @@ details.ctx .kv {
   border-bottom: 1px solid var(--line);
   padding: 0 8px;
 }
-.tabs button {
+.tabs :is(button, a) {
+  display: inline-block;
+  text-decoration: none;
   border: 0;
   background: transparent;
   color: var(--gray-t);
@@ -1094,7 +1096,7 @@ details.ctx .kv {
   border-bottom: 3px solid transparent;
   white-space: nowrap;
 }
-.tabs button.on {
+.tabs :is(button, a).on {
   color: var(--red-t);
   border-bottom-color: var(--red-t);
 }
