@@ -2,6 +2,7 @@ import {Suspense} from 'react';
 
 import {getCurrentUser} from '@/features/auth/queries';
 import {buildNav} from '@/features/navigation/nav';
+import {getWorkCounts} from '@/features/pekerjaan/queries';
 
 import {Sidebar} from './_components/sidebar';
 import {Topbar} from './_components/topbar';
@@ -11,7 +12,7 @@ import {ShellProvider} from './_components/use-shell';
 // di balik Suspense. Isi halaman ({children}) tidak ikut menunggu sesi.
 async function ShellSidebar() {
   const user = await getCurrentUser();
-  return <Sidebar groups={buildNav(user.role)} />;
+  return <Sidebar groups={buildNav(user.role, getWorkCounts(user))} />;
 }
 
 async function ShellTopbar() {

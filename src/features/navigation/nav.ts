@@ -6,6 +6,14 @@ export type NavIcon = 'dash' | 'inbox' | 'doc' | 'chart' | 'gear';
 export interface NavLink {
   href: string;
   label: string;
+  /** Angka badge (mis. isi Worklist); 0 atau kosong tidak ditampilkan. */
+  count?: number;
+}
+
+/** Angka badge menu Pekerjaan Saya, dihitung server dari data kasus. */
+export interface NavCounts {
+  worklist: number;
+  queue: number;
 }
 
 export interface NavGroup {
@@ -22,7 +30,7 @@ export interface NavGroup {
  * per peran sama dengan prototipe: grup disembunyikan bila perannya tidak
  * punya hak akses, sub-menu tertentu hanya untuk peran tertentu.
  */
-export function buildNav(role: Role): NavGroup[] {
+export function buildNav(role: Role, counts?: NavCounts): NavGroup[] {
   const groups: NavGroup[] = [
     {
       id: 'dash',
@@ -34,11 +42,14 @@ export function buildNav(role: Role): NavGroup[] {
   ];
 
   if (can(role, 'work')) {
-    const items: NavLink[] = [{href: '/pekerjaan/worklist', label: 'Worklist'}];
+    const items: NavLink[] = [
+      {href: '/pekerjaan/worklist', label: 'Worklist', count: counts?.worklist},
+    ];
     if (role === 'CA' || role === 'CASH') {
       items.push({
         href: '/pekerjaan/antrian',
         label: role === 'CASH' ? 'Assign ke CA' : 'Antrian',
+        count: counts?.queue,
       });
     }
     items.push({href: '/pekerjaan/sudah-diproses', label: 'Sudah Diproses'});
