@@ -2,6 +2,8 @@
 
 import {useEffect} from 'react';
 
+import {Button} from '@/components/ui/button';
+
 interface ErrorPageProps {
   error: unknown;
   retry: () => void;
@@ -30,13 +32,9 @@ export default function ErrorPage({error, retry}: ErrorPageProps) {
         bawah ke tim.
       </p>
       {digest ? <code className="font-mono text-xs mut">{digest}</code> : null}
-      <button
-        type="button"
-        onClick={retry}
-        data-testid="app_btn_retry"
-        className="btn btn-p">
+      <Button onClick={retry} data-testid="app_btn_retry">
         Coba lagi
-      </button>
+      </Button>
     </main>
   );
 }

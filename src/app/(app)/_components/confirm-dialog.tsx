@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, type ReactNode} from 'react';
 
+import {Button} from '@/components/ui/button';
 import {WarnIcon} from '@/components/ui/icons';
 
 interface ConfirmDialogProps {
@@ -10,9 +11,10 @@ interface ConfirmDialogProps {
   children: ReactNode;
   confirmLabel: string;
   onCancel: () => void;
-  /** Tombol konfirmasi bisa berupa submit form (mis. server action). */
-  confirmButton?: (props: {className: string; label: string}) => ReactNode;
   onConfirm?: () => void;
+  /** Konfirmasi lewat submit form ke server action (mis. logout). */
+  confirmFormAction?: (formData: FormData) => void | Promise<void>;
+  confirmTestId?: string;
   testId?: string;
 }
 
@@ -23,8 +25,9 @@ export function ConfirmDialog({
   children,
   confirmLabel,
   onCancel,
-  confirmButton,
   onConfirm,
+  confirmFormAction,
+  confirmTestId,
   testId,
 }: ConfirmDialogProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -73,19 +76,19 @@ export function ConfirmDialog({
         </div>
         <div>{children}</div>
         <div className="ft" style={{justifyContent: 'center'}}>
-          <button
-            ref={cancelRef}
-            type="button"
-            className="btn btn-n"
-            onClick={onCancel}>
+          <Button ref={cancelRef} variant="neutral" onClick={onCancel}>
             Batal
-          </button>
-          {confirmButton ? (
-            confirmButton({className: 'btn btn-p', label: confirmLabel})
+          </Button>
+          {confirmFormAction ? (
+            <form action={confirmFormAction}>
+              <Button type="submit" data-testid={confirmTestId}>
+                {confirmLabel}
+              </Button>
+            </form>
           ) : (
-            <button type="button" className="btn btn-p" onClick={onConfirm}>
+            <Button onClick={onConfirm} data-testid={confirmTestId}>
               {confirmLabel}
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -2,7 +2,9 @@
 
 import {useActionState, useEffect, useRef, useState} from 'react';
 
+import {Button} from '@/components/ui/button';
 import {InfoIcon, WarnIcon} from '@/components/ui/icons';
+import {Input} from '@/components/ui/input';
 import {login} from '@/features/auth/actions';
 import type {LoginState} from '@/features/auth/schema';
 import {buildTestId} from '@/lib/test-id';
@@ -76,9 +78,9 @@ export function LoginForm({info, demoAccounts, demoPassword}: LoginFormProps) {
           <label htmlFor="lg-nik">
             NIK <span className="req">*</span>
           </label>
-          <input
+          <Input
             ref={nikRef}
-            className="inp num"
+            className="num"
             id="lg-nik"
             name="nik"
             inputMode="numeric"
@@ -96,9 +98,8 @@ export function LoginForm({info, demoAccounts, demoPassword}: LoginFormProps) {
             Kata sandi <span className="req">*</span>
           </label>
           <div className="lg-pw">
-            <input
+            <Input
               ref={passwordRef}
-              className="inp"
               id="lg-pw"
               name="password"
               type={showPassword ? 'text' : 'password'}
@@ -122,14 +123,13 @@ export function LoginForm({info, demoAccounts, demoPassword}: LoginFormProps) {
             </button>
           </div>
         </div>
-        <button
+        <Button
           ref={submitRef}
-          className="btn btn-p"
           type="submit"
           disabled={isPending}
           data-testid={buildTestId(PAGE, 'button', 'submit')}>
           {isPending ? 'Memproses…' : 'Masuk'}
-        </button>
+        </Button>
       </form>
       <div className="lg-help">
         Lupa kata sandi atau akun terkunci? Hubungi IT Helpdesk.

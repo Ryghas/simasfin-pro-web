@@ -122,16 +122,8 @@ export function Topbar({user}: {user: SessionUser}) {
         confirmLabel="Keluar"
         onCancel={() => setConfirmOpen(false)}
         testId={buildTestId(PAGE, 'modal', 'logout')}
-        confirmButton={({className, label}) => (
-          <form action={logout}>
-            <button
-              type="submit"
-              className={className}
-              data-testid={buildTestId(PAGE, 'button', 'logout_confirm')}>
-              {label}
-            </button>
-          </form>
-        )}>
+        confirmFormAction={logout}
+        confirmTestId={buildTestId(PAGE, 'button', 'logout_confirm')}>
         <p className="mut" style={{margin: 0}}>
           Anda perlu masuk lagi untuk melanjutkan pekerjaan.
         </p>
