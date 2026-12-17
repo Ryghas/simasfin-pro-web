@@ -40,8 +40,18 @@ Data di setiap layar masih data contoh sampai endpoint backend tersedia.
   - [ ] Ganti `getCases()` ke endpoint backend; "saat ini" masih memakai `now` snapshot, bukan jam server.
   - [ ] Target KPI masih konstanta default (`KPI_TARGETS`), belum per orang dari Pengaturan › Target KPI.
   - [ ] Peringatan "CA sedang cuti" untuk CA Sec. Head menunggu data Cuti & Delegasi.
-  - [ ] Link tile/peringatan ke `/pekerjaan/*`, `/pengajuan/*`, `/laporan/*` masih 404 sampai PR menu itu masuk.
-- [ ] Pekerjaan Saya: Worklist, Antrian / Assign ke CA, Sudah Diproses, Reassign.
+  - [ ] Link tile/peringatan ke `/pengajuan/*` dan `/laporan/*` masih 404 sampai PR menu itu masuk
+        (`/pekerjaan/*` sudah ada).
+- [x] Pekerjaan Saya: Worklist, Antrian (CA) / Assign ke CA (CA Sec. Head), Sudah Diproses, Reassign (BM/Korwil).
+      Filter & paginasi di URL, aksi lewat server action, angka badge sidebar dari server. Sisa:
+  - [ ] Aksi (ambil, assign, reassign) mengubah store demo di memori (`src/features/pengajuan/store.ts`):
+        hilang saat server restart dan tidak dibagi antar-instance. Ganti ke endpoint backend.
+  - [ ] Aksi belum tercatat di Audit Trail (prototipe memanggil `audit()`); menunggu menu Pengaturan › Audit Trail
+        dan tabel log di backend.
+  - [ ] Pilihan CA di dialog assign belum menyaring CA yang cuti; menunggu data Cuti & Delegasi.
+  - [ ] Jadwal & task survey di Reassign Surveyor masih turunan dari nomor aplikasi (seperti prototipe), dan daftar
+        marketing/surveyor masih konstanta. Perlu data dari SIMFAST / master cabang.
+  - [ ] Link nomor aplikasi ke `/pengajuan/<id>` masih 404 sampai PR workspace kasus masuk.
 - [ ] Pengajuan: Semua Pengajuan + workspace kasus.
 - [ ] Laporan: Pipeline & TAT, Ringkasan Status.
 - [ ] Pengaturan: Matriks Kewenangan, SLA, Target KPI, Cuti & Delegasi, Pointing, Hak Akses, Log Email, Audit Trail.
