@@ -2,6 +2,7 @@ import 'server-only';
 
 import {createHmac, timingSafeEqual} from 'node:crypto';
 
+import {io} from 'next/cache';
 import {cookies} from 'next/headers';
 
 import {SESSION_COOKIE} from './session-cookie';
@@ -82,7 +83,14 @@ export async function readSession(): Promise<SessionPayload | null> {
     return null;
   }
   const value = (await cookies()).get(SESSION_COOKIE)?.value;
-  return value ? decodeSession(value, config.secret) : null;
+  if (!value) {
+    return null;
+  }
+  // Cek kedaluwarsa butuh jam sekarang: tandai sebagai IO supaya tidak
+  // ikut prerender (runtime prefetch) — tanpa ini Next melempar
+  // "unstable value Date.now()" di log.
+  await io();
+  return decodeSession(value, config.secret);
 }
 
 export async function createSession(userKey: string, secret: string) {

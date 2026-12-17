@@ -34,7 +34,13 @@ Gap yang diketahui saat setup awal. Tulis alasan dan syarat konkret, bukan "nant
 Data di setiap layar masih data contoh sampai endpoint backend tersedia.
 
 - [x] Fondasi: token desain, login, sidebar + topbar, dialog keluar.
-- [ ] Dashboard.
+- [x] Dashboard: tiga tingkat (CA; CA Sec. Head / BM / Korwil / Dept Head; manajemen), periode di URL.
+      Angka dihitung di server dari `src/features/pengajuan/data/sample-cases.json` (snapshot prototipe, per
+      20 Okt 2026 09.00 WIB) dan diuji sama dengan prototipe. Sisa:
+  - [ ] Ganti `getCases()` ke endpoint backend; "saat ini" masih memakai `now` snapshot, bukan jam server.
+  - [ ] Target KPI masih konstanta default (`KPI_TARGETS`), belum per orang dari Pengaturan › Target KPI.
+  - [ ] Peringatan "CA sedang cuti" untuk CA Sec. Head menunggu data Cuti & Delegasi.
+  - [ ] Link tile/peringatan ke `/pekerjaan/*`, `/pengajuan/*`, `/laporan/*` masih 404 sampai PR menu itu masuk.
 - [ ] Pekerjaan Saya: Worklist, Antrian / Assign ke CA, Sudah Diproses, Reassign.
 - [ ] Pengajuan: Semua Pengajuan + workspace kasus.
 - [ ] Laporan: Pipeline & TAT, Ringkasan Status.

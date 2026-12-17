@@ -7,3 +7,6 @@ coverage
 *.lock
 pnpm-lock.yaml
 next-env.d.ts
+
+# Data contoh (snapshot prototipe), sengaja diminifikasi
+src/features/pengajuan/data/*.json
