@@ -78,12 +78,13 @@ export function decodeSession(
 }
 
 export async function readSession(): Promise<SessionPayload | null> {
-  const config = readAuthConfig();
-  if (!config.ok) {
-    return null;
-  }
+  // Baca cookie SEBELUM cek konfigurasi: cookie menandai halaman sebagai
+  // per-request. Kalau dicek terbalik, build tanpa env (CI, Vercel tanpa
+  // SESSION_SECRET saat build) mengira halaman statis dan membekukannya
+  // sebagai redirect ke /login.
   const value = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!value) {
+  const config = readAuthConfig();
+  if (!config.ok || !value) {
     return null;
   }
   // Cek kedaluwarsa butuh jam sekarang: tandai sebagai IO supaya tidak
