@@ -5,6 +5,7 @@ import {
   formatDuration,
   formatPercent,
   formatRupiah,
+  formatSlaLimit,
 } from '@/lib/format';
 
 import {
@@ -28,6 +29,7 @@ import {slaVM, statusVM, type SlaVM, type StatusVM} from './case-view';
 import type {Case} from './schema';
 import {
   APPROVAL_CATEGORY_LABEL,
+  DEFAULT_SLA_HOURS,
   RETURN_LABEL,
   STAGES,
   type StageKey,
@@ -304,7 +306,8 @@ function flowVM(c: Case) {
                 ? `Di ${STAGES[it.key].workbasket}`
                 : 'Diproses sistem';
     } else {
-      sub = it.hint || 'Belum sampai';
+      const sla = it.key ? DEFAULT_SLA_HOURS[it.key] : undefined;
+      sub = it.hint || (sla ? `SLA ${formatSlaLimit(sla)}` : 'Sistem');
     }
     return {
       label: it.label,

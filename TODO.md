@@ -40,8 +40,8 @@ Data di setiap layar masih data contoh sampai endpoint backend tersedia.
   - [ ] Ganti `getCases()` ke endpoint backend; "saat ini" masih memakai `now` snapshot, bukan jam server.
   - [ ] Target KPI masih konstanta default (`KPI_TARGETS`), belum per orang dari Pengaturan › Target KPI.
   - [ ] Peringatan "CA sedang cuti" untuk CA Sec. Head menunggu data Cuti & Delegasi.
-  - [ ] Link tile/peringatan ke `/pengajuan/*` dan `/laporan/*` masih 404 sampai PR menu itu masuk
-        (`/pekerjaan/*` sudah ada).
+  - [ ] Link tile/peringatan ke `/laporan/*` masih 404 sampai PR Laporan masuk (`/pekerjaan/*` dan
+        `/pengajuan/*` sudah ada).
 - [x] Pekerjaan Saya: Worklist, Antrian (CA) / Assign ke CA (CA Sec. Head), Sudah Diproses, Reassign (BM/Korwil).
       Filter & paginasi di URL, aksi lewat server action, angka badge sidebar dari server. Sisa:
   - [ ] Aksi (ambil, assign, reassign) mengubah store demo di memori (`src/features/pengajuan/store.ts`):
@@ -51,8 +51,21 @@ Data di setiap layar masih data contoh sampai endpoint backend tersedia.
   - [ ] Pilihan CA di dialog assign belum menyaring CA yang cuti; menunggu data Cuti & Delegasi.
   - [ ] Jadwal & task survey di Reassign Surveyor masih turunan dari nomor aplikasi (seperti prototipe), dan daftar
         marketing/surveyor masih konstanta. Perlu data dari SIMFAST / master cabang.
-  - [ ] Link nomor aplikasi ke `/pengajuan/<id>` masih 404 sampai PR workspace kasus masuk.
-- [ ] Pengajuan: Semua Pengajuan + workspace kasus.
+- [ ] Pengajuan (dicicil, workspace prototipe sangat besar):
+  - [x] PR 1: Semua Pengajuan (tab berjalan/cair/ditolak, filter + rentang tanggal + paginasi di URL, cakupan BM
+        per cabang / Korwil per wilayah) dan kerangka workspace `/pengajuan/<id>`: header, catatan posisi,
+        ringkasan risiko, tab Ringkasan (RAC, aplikasi, skema, Rapindo) dan Application Progress (pemegang,
+        notes per peran, timeline), kartu Alur persetujuan + Return Notes, tombol Ambil kasus (CA).
+        Kasus di luar cakupan = 404 supaya nomor aplikasi cabang lain tidak bocor.
+  - [ ] Tab Debitur, Pekerjaan, Analisa Keuangan, Account Statement, Jaminan & Dokumen, SLIK & Scoring, Survey,
+        Deviasi.
+  - [ ] Aksi keputusan di workspace (rekomendasi CA, approve/reject/kembalikan, RFU per field, form scoring,
+        skema baru, banding) + badge "n ditandai RFU" di header.
+  - [ ] Skor Customer di ringkasan risiko butuh form scoring (scoreCalc) dari tab SLIK & Scoring.
+  - [ ] Tombol "Cetak PDF halaman ini" / "Unduh semua (Excel)" (hak `dl`) belum ada: di prototipe hanya simulasi,
+        perlu endpoint ekspor di backend.
+  - [ ] Riwayat repeat order / jaminan di Application Progress belum ada; data contoh belum memuat riwayat
+        nasabah lama.
 - [ ] Laporan: Pipeline & TAT, Ringkasan Status.
 - [ ] Pengaturan: Matriks Kewenangan, SLA, Target KPI, Cuti & Delegasi, Pointing, Hak Akses, Log Email, Audit Trail.
 - [ ] Topbar: pencarian global dan lonceng notifikasi SLA. Menunggu data pengajuan (PR Pengajuan / Pekerjaan Saya),
