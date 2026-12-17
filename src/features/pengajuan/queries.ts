@@ -5,6 +5,8 @@ import {notFound, redirect} from 'next/navigation';
 import {can} from '@/features/auth/access';
 import type {SessionUser} from '@/features/auth/schema';
 
+import {caStageCases} from '@/features/pekerjaan/work-logic';
+
 import {buildCaseDetail} from './case-detail';
 import {buildCaseList} from './case-list';
 import {inScope} from './case-logic';
@@ -56,9 +58,8 @@ export function getCaseDetail(user: SessionUser, id: string) {
   if (!c || !inScope(c, user.key)) {
     notFound();
   }
-  const next = cases
-    .filter((x) => x.stage === 'CA' && !x.owner)
-    .sort((a, b) => a.inAt - b.inAt || a.id.localeCompare(b.id))[0];
+  // Aturan sama dengan Antrian CA dan action takeCase: hanya kasus FIFO teratas.
+  const next = caStageCases(cases).find((x) => !x.owner);
   return {
     isSample,
     data: buildCaseDetail(c, now, user, next?.id === c.id),
