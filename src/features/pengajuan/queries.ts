@@ -1,5 +1,14 @@
 import 'server-only';
 
+import {notFound, redirect} from 'next/navigation';
+
+import {can} from '@/features/auth/access';
+import type {SessionUser} from '@/features/auth/schema';
+
+import {buildCaseDetail} from './case-detail';
+import {buildCaseList} from './case-list';
+import {inScope} from './case-logic';
+import {PageParamsSchema, single} from './list-params';
 import {caseStore} from './store';
 
 /**
@@ -10,4 +19,48 @@ import {caseStore} from './store';
 export function getCases() {
   const {now, cases} = caseStore();
   return {now, cases, isSample: true as const};
+}
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+/** Semua Pengajuan dalam cakupan pengguna (BM per cabang, Korwil per wilayah). */
+export function getCaseList(user: SessionUser, searchParams: SearchParams) {
+  if (!can(user.role, 'apps')) {
+    redirect('/dashboard');
+  }
+  const {now, cases, isSample} = getCases();
+  const params = single(searchParams);
+  return {
+    isSample,
+    canDownload: can(user.role, 'dl'),
+    data: buildCaseList(
+      cases,
+      now,
+      user.key,
+      params,
+      PageParamsSchema.parse(params),
+    ),
+  };
+}
+
+/**
+ * Detail satu kasus. Kasus di luar cakupan pengguna diperlakukan sama dengan
+ * kasus yang tidak ada (404), supaya nomor aplikasi cabang lain tidak bocor.
+ */
+export function getCaseDetail(user: SessionUser, id: string) {
+  if (!can(user.role, 'apps') && !can(user.role, 'work')) {
+    redirect('/dashboard');
+  }
+  const {now, cases, isSample} = getCases();
+  const c = cases.find((x) => x.id === id);
+  if (!c || !inScope(c, user.key)) {
+    notFound();
+  }
+  const next = cases
+    .filter((x) => x.stage === 'CA' && !x.owner)
+    .sort((a, b) => a.inAt - b.inAt || a.id.localeCompare(b.id))[0];
+  return {
+    isSample,
+    data: buildCaseDetail(c, now, user, next?.id === c.id),
+  };
 }

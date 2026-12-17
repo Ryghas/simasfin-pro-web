@@ -15,6 +15,8 @@ export interface SelectFilterDef {
 interface FilterBarProps {
   searchPlaceholder: string;
   selects: SelectFilterDef[];
+  /** Parameter URL lain yang ikut dihapus "Hapus filter" (mis. rentang tanggal). */
+  extraKeys?: string[];
   testId?: string;
 }
 
@@ -25,10 +27,11 @@ interface FilterBarProps {
 export function FilterBar({
   searchPlaceholder,
   selects,
+  extraKeys = [],
   testId,
 }: FilterBarProps) {
   const {searchParams, update} = useUrlParams();
-  const keys = ['q', ...selects.map((s) => s.key)];
+  const keys = ['q', ...selects.map((s) => s.key), ...extraKeys];
   const hasFilter = keys.some((key) => searchParams.get(key));
   const set = (key: string, value: string) => update({[key]: value, hal: null});
 
